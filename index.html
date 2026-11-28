@@ -1,37 +1,64 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>456ANU — Premium Neon Arcade</title>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152e">
+<title>456ANU — Blue Neon Arcade</title>
 <style>
-:root{--bg:#050d19;--p:#0b1c30;--p2:#102741;--line:#1c4568;--cyan:#4be3ff;--blue:#347dff;--txt:#edf8ff;--muted:#94aec7}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#164b78,transparent 48%),linear-gradient(#071426,#040a13 78%);color:var(--txt);font:15px/1.5 system-ui,sans-serif}
-header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1160px)/2));border-bottom:1px solid #214765;background:#061322ee;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
-.brand{font-size:25px;font-weight:950;letter-spacing:3px;color:var(--cyan);text-shadow:0 0 22px #37dfff88}.brand small{display:block;font-size:8px;letter-spacing:4px;color:#9bbbd4;margin-top:-4px}
-nav{display:flex;gap:20px;align-items:center}nav a{color:#c6d9e9;text-decoration:none;font-size:13px}.chip,.tag{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--cyan);font-size:12px}
-main{max-width:1160px;margin:auto;padding:26px 20px 60px}.hero{min-height:300px;border:1px solid #1b5278;border-radius:25px;padding:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:radial-gradient(circle at 80% 45%,#12618a88,transparent 34%),linear-gradient(115deg,#102b49,#081629 65%,#092039);box-shadow:0 22px 65px #0005}
-.kicker{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:900}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.06;margin:13px 0}.hero h1 span{color:var(--cyan)}.hero p{color:#adc4d9;max-width:520px}.hero-art{font-size:clamp(80px,15vw,150px);filter:drop-shadow(0 0 25px #35d9ff88);transform:rotate(-12deg)}
-.btn{display:inline-flex;justify-content:center;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(100deg,var(--blue),#13bce8);color:white;font-weight:850;cursor:pointer;text-decoration:none}.btn.alt{background:#102943;border:1px solid var(--line);color:#d7eafa}.btn:disabled{opacity:.5}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat{background:linear-gradient(145deg,#102944,#09192b);border:1px solid var(--line);border-radius:17px;padding:17px 20px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;color:var(--cyan)}
-.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}.card{background:linear-gradient(145deg,#0c2035,#081525);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 35px #0003}.card h2{font-size:18px;margin:0 0 16px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.challenge{height:245px;border:1px solid #27638a;border-radius:16px;background:radial-gradient(ellipse at 50% 100%,#14517a,#081727 68%);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}.challenge:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 96%,#4be3ff20 97%);background-size:100% 28px}.timer{position:absolute;top:18px;font-size:39px;font-weight:950;color:var(--cyan)}.plane{font-size:65px;filter:drop-shadow(0 0 16px #4be3ff)}.hint{position:absolute;bottom:14px;color:#a6bfd5;font-size:12px}
-.actions,.login{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.field{width:100%;min-width:0;background:#071626;border:1px solid var(--line);border-radius:11px;padding:12px;color:white}.muted,.note{color:var(--muted)}.note{font-size:11px;line-height:1.5;margin-top:12px}
-ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #1b3b57}li:last-child{border:0}li b{color:var(--cyan)}.section{margin-top:18px}.admin{display:none}.admin.show{display:block}.footer{text-align:center;color:#809ab3;padding:25px;font-size:11px;border-top:1px solid #173650}
-@media(max-width:760px){header{padding:0 17px}nav a{display:none}.hero{padding:26px 22px;min-height:260px}.hero-art{font-size:78px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.card{padding:18px}}
-</style></head><body>
-<header><div class="brand">456ANU<small>VIRTUAL NEON ARCADE</small></div><nav><a href="#games">Games</a><a href="#leaderboard">Leaderboard</a><a href="#history">History</a><span class="chip" id="userBadge">Guest Player</span></nav></header>
+:root{--bg:#061126;--panel:#0b1d3b;--panel2:#10264a;--blue:#28a8ff;--cyan:#57e6ff;--text:#edf6ff;--muted:#9bb2d2;--line:#1d3d68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123a70 0,transparent 34%),linear-gradient(160deg,#050d1d,#071832 55%,#081126);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#061329eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:white}.logo span{color:var(--cyan);text-shadow:0 0 16px #28a8ff}
+.pill,.btn{border:1px solid #2873b8;background:#0c2a50;color:#eaf7ff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#0879dc,#16b8e8);border:0;box-shadow:0 6px 22px #0879dc55}
+main{max-width:1100px;margin:auto;padding:26px 18px 80px}.hero{padding:34px 26px;border:1px solid #1d5b91;border-radius:24px;background:linear-gradient(120deg,#0c2b53,#0b1d3a 65%,#123a66);box-shadow:0 15px 50px #0005;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-60px;top:-95px;background:#28a8ff22;filter:blur(3px)}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:10px 0}.hero p{max-width:600px;color:#bdd0e9;line-height:1.7;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}.stat,.card,.profile{background:linear-gradient(145deg,#0d2344,#091a34);border:1px solid var(--line);border-radius:18px;padding:17px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.game-icon{font-size:32px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#123b68;margin-bottom:12px}.card h3{margin:0 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.5;min-height:42px}.card .btn{width:100%;margin-top:8px}
+.profile{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.profile input{background:#07162d;border:1px solid var(--line);color:white;padding:11px;border-radius:10px;max-width:190px}
+footer{text-align:center;color:#829bbd;padding:25px 10px;font-size:12px}
+.modal{position:fixed;inset:0;background:#020916d9;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.dialog{width:min(480px,100%);background:#0b1e3b;border:1px solid #2873b8;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0009}.dialog h2{margin-top:0}.close{float:right;background:transparent;border:0;color:white;font-size:23px;cursor:pointer}.gamebox{background:#07152b;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;margin:15px 0}.big{font-size:40px;font-weight:900;color:var(--cyan);margin:8px}.notice{font-size:12px;color:#9bb2d2;line-height:1.5}
+@media(max-width:720px){.games{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:25px 20px}}
+@media(max-width:440px){.games{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.logo{font-size:19px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">456<span>ANU</span></div><div class="pill">🪙 <span id="coins">500</span> Virtual Coins</div></nav></header>
 <main>
-<section class="hero"><div><div class="kicker">WELCOME TO YOUR ARCADE</div><h1>Play. Practice.<br><span>Level Up.</span></h1><p>একটি প্রিমিয়াম Blue Neon গেমিং অভিজ্ঞতা—শুধু ভার্চুয়াল পয়েন্ট ও স্কিল চ্যালেঞ্জের জন্য।</p><a class="btn" href="#games">Explore Games →</a></div><div class="hero-art">✈️</div></section>
-<section class="stats"><div class="stat"><small>VIRTUAL POINTS</small><strong id="points">500</strong></div><div class="stat"><small>BEST FLIGHT TIME</small><strong id="best">0.0s</strong></div><div class="stat"><small>CHALLENGES PLAYED</small><strong id="played">0</strong></div></section>
-<div class="layout"><section class="card" id="games"><div class="head"><h2>✈️ Flight Time Challenge</h2><span class="tag">SKILL DEMO</span></div><div class="challenge"><div class="timer" id="timer">0.0s</div><div class="plane" id="plane">✈️</div><div class="hint" id="status">Start a new skill challenge</div></div><div class="actions"><button class="btn" id="start">Start challenge</button><button class="btn alt" id="stop" disabled>Finish run</button></div><p class="note">শুধু সময়-ভিত্তিক স্কিল চ্যালেঞ্জ। কোনো বাজি, deposit, cash-out বা অর্থমূল্যের পুরস্কার নেই।</p></section>
-<section class="card"><h2>👤 Player Profile</h2><div class="login"><input class="field" id="username" maxlength="18" placeholder="Player name"><button class="btn" id="login">Save profile</button></div><p class="note">এটি লোকাল ডেমো প্রোফাইল। ডেটা এই ব্রাউজারেই থাকে; এটি বাস্তব অ্যাকাউন্ট বা নিরাপদ লগইন নয়।</p><div class="section" id="leaderboard"><div class="head"><h2>🏆 Leaderboard</h2><span class="tag">TOP 5</span></div><ul id="leaders"><li class="muted">এখনো কোনো স্কোর নেই।</li></ul></div></section></div>
-<div class="layout section"><section class="card" id="history"><h2>🕘 Game History</h2><ul id="historyList"><li class="muted">এখনো কোনো challenge সম্পন্ন হয়নি।</li></ul></section><section class="card admin" id="admin"><h2>🛠 Demo Admin — Local Preview</h2><p class="muted">এটি শুধু UI preview, নিরাপদ admin access নয়।</p><div class="stats"><div class="stat"><small>LOCAL PROFILE</small><strong id="adminPlayers">0</strong></div><div class="stat"><small>LOCAL RUNS</small><strong id="adminRuns">0</strong></div></div><button class="btn alt" id="reset">Reset demo data</button><p class="note">প্রকাশ্য সাইটে সার্ভার-সাইড authentication ও role permissions ছাড়া admin panel নিরাপদ নয়।</p></section></div>
-</main><footer class="footer">456ANU · BLUE NEON VIRTUAL ARCADE · VIRTUAL POINTS ONLY</footer>
+<section class="hero"><div class="eyebrow">WELCOME TO THE ARCADE</div><h1>PLAY SMART.<br><span style="color:#57e6ff">HAVE FUN.</span></h1><p>456ANU হলো ফ্রি অনলাইন আর্কেড। মজার গেম খেলো, পয়েন্ট সংগ্রহ করো এবং নিজের স্কোর বন্ধুদের সঙ্গে তুলনা করো।</p><button class="btn primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games ↓</button></section>
+<section class="stats"><div class="stat"><small>তোমার পয়েন্ট</small><strong id="points">500</strong></div><div class="stat"><small>খেলা হয়েছে</small><strong id="played">0</strong></div><div class="stat"><small>তোমার র‍্যাঙ্ক</small><strong>#—</strong></div></section>
+<section class="section-head"><h2>🎮 জনপ্রিয় গেম</h2><span class="muted">Free to play</span></section>
+<section class="games" id="games">
+<article class="card"><div class="game-icon">🧠</div><h3>Quick Quiz</h3><p>ছোট ছোট প্রশ্নের উত্তর দিয়ে জ্ঞান যাচাই করো।</p><button class="btn" onclick="openGame('quiz')">Play Quiz</button></article>
+<article class="card"><div class="game-icon">⚡</div><h3>Reaction Test</h3><p>সবুজ সংকেত এলে যত দ্রুত পারো ট্যাপ করো।</p><button class="btn" onclick="openGame('reaction')">Play Now</button></article>
+<article class="card"><div class="game-icon">🔢</div><h3>Number Guess</h3><p>১ থেকে ১০-এর মধ্যে গোপন সংখ্যাটি অনুমান করো।</p><button class="btn" onclick="openGame('guess')">Play Now</button></article>
+</section>
+<section class="section-head"><h2>👤 Player Profile</h2></section>
+<section class="profile"><div><strong id="nickname">Guest Player</strong><div class="muted">Local demo profile</div></div><div><input id="nameInput" maxlength="18" placeholder="তোমার নাম"><button class="btn" onclick="saveName()">Save</button></div></section>
+<p class="notice" style="margin-top:16px">এটি একটি ফ্রি ডেমো আর্কেড। পয়েন্ট শুধু এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। কোনো টাকা জমা, বাজি, ক্যাশআউট বা বাস্তব পুরস্কার নেই।</p>
+</main>
+<footer>© 2026 456ANU • Free Virtual Arcade</footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeGame()">×</button><div id="gameContent"></div></div></div>
 <script>
-const KEY="456anu-premium-v3",base={points:500,played:0,best:0,player:"Guest",runs:[]};let d;try{d={...base,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{d={...base}}let started=0,tick=null;const $=x=>document.getElementById(x);
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){$("points").textContent=d.points;$("played").textContent=d.played;$("best").textContent=d.best.toFixed(1)+"s";$("userBadge").textContent=d.player;$("historyList").innerHTML=d.runs.length?d.runs.slice(0,8).map(r=>`<li><span>${esc(r.name)}</span><b>${r.time}s</b></li>`).join(""):'<li class="muted">এখনো কোনো challenge সম্পন্ন হয়নি।</li>';let a=[...d.runs].sort((x,y)=>Number(y.time)-Number(x.time)).slice(0,5);$("leaders").innerHTML=a.length?a.map((r,i)=>`<li><span>${i+1}. ${esc(r.name)}</span><b>${r.time}s</b></li>`).join(""):'<li class="muted">এখনো কোনো স্কোর নেই।</li>';$("admin").classList.toggle("show",d.player.toLowerCase()==="admin");$("adminPlayers").textContent=d.player==="Guest"?"0":"1";$("adminRuns").textContent=d.played}
-function save(){localStorage.setItem(KEY,JSON.stringify(d));render()}
-$("login").onclick=()=>{let n=$("username").value.trim();if(!n)return alert("একটি player name লিখুন।");d.player=n.slice(0,18);save()};
-$("start").onclick=()=>{if(tick)return;started=Date.now();$("start").disabled=true;$("stop").disabled=false;$("status").textContent="Challenge running…";tick=setInterval(()=>{let t=(Date.now()-started)/1000;$("timer").textContent=t.toFixed(1)+"s";$("plane").style.transform=`translate(${Math.min(t*5,95)}px,${-Math.min(t*2,40)}px) rotate(-8deg)`},50)};
-$("stop").onclick=()=>{if(!tick)return;clearInterval(tick);tick=null;let t=(Date.now()-started)/1000;d.played++;d.best=Math.max(d.best,t);d.points+=Math.max(1,Math.round(t));d.runs.unshift({name:d.player,time:t.toFixed(1)});$("status").textContent="Challenge complete — "+t.toFixed(1)+" seconds";$("start").disabled=false;$("stop").disabled=true;$("plane").style.transform="none";save()};
-$("reset").onclick=()=>{if(confirm("এই ব্রাউজারের demo data reset করবেন?")){localStorage.removeItem(KEY);d={...base,runs:[]};$("timer").textContent="0.0s";render()}};render();
-</script></body></html>
+let data={coins:500,played:0,name:"Guest Player"};
+try{data={...data,...JSON.parse(localStorage.getItem("456anu_profile")||"{}")}}catch(e){}
+function save(){localStorage.setItem("456anu_profile",JSON.stringify(data));render()}
+function render(){document.getElementById("coins").textContent=data.coins;document.getElementById("points").textContent=data.coins;document.getElementById("played").textContent=data.played;document.getElementById("nickname").textContent=data.name}
+function saveName(){let n=document.getElementById("nameInput").value.trim();if(n){data.name=n;save()}}
+function reward(n){data.coins+=n;data.played++;save()}
+function openGame(type){let c=document.getElementById("gameContent");document.getElementById("modal").classList.add("show");
+if(type==="quiz"){c.innerHTML='<h2>🧠 Quick Quiz</h2><div class="gamebox"><p>বাংলাদেশের জাতীয় ফুল কোনটি?</p><button class="btn" onclick="quiz(false)">গোলাপ</button> <button class="btn" onclick="quiz(true)">শাপলা</button></div><p class="notice">সঠিক উত্তর দিলে ২০ ভার্চুয়াল পয়েন্ট পাবে।</p>'}
+if(type==="guess"){let secret=Math.floor(Math.random()*10)+1;c.innerHTML='<h2>🔢 Number Guess</h2><div class="gamebox"><p>১ থেকে ১০-এর মধ্যে একটি সংখ্যা বেছে নাও</p><input id="guessVal" type="number" min="1" max="10" style="padding:10px;width:90px"><button class="btn primary" onclick="guess('+secret+')">Check</button><p id="guessMsg"></p></div>'; }
+if(type==="reaction"){c.innerHTML='<h2>⚡ Reaction Test</h2><div class="gamebox"><p id="reactText">Start চাপো, তারপর সবুজ হলে ট্যাপ করো</p><button class="btn primary" id="reactBtn" onclick="reactionStart()">Start</button></div><p class="notice">এটি শুধু প্রতিক্রিয়ার সময় মাপার মজার গেম।</p>'}
+}
+function quiz(ok){let c=document.getElementById("gameContent");if(ok){reward(20);c.innerHTML='<h2>সঠিক উত্তর! 🎉</h2><p>২০ ভার্চুয়াল পয়েন্ট যোগ হয়েছে।</p>'}else c.innerHTML='<h2>আবার চেষ্টা করো!</h2><p>সঠিক উত্তর: শাপলা।</p>'}
+function guess(secret){let v=Number(document.getElementById("guessVal").value),m=document.getElementById("guessMsg");if(v===secret){reward(15);m.textContent="ঠিক ধরেছ! +১৫ পয়েন্ট"}else m.textContent="মেলেনি। সঠিক সংখ্যা ছিল "+secret}
+let reactTimer=null,reactStartTime=0;
+function reactionStart(){let b=document.getElementById("reactBtn"),t=document.getElementById("reactText");b.disabled=true;t.textContent="অপেক্ষা করো...";let delay=1200+Math.random()*2500;reactTimer=setTimeout(()=>{t.textContent="এখন ট্যাপ করো!";b.textContent="TAP!";b.style.background="#087b43";b.disabled=false;reactStartTime=Date.now();b.onclick=reactionTap},delay)}
+function reactionTap(){let ms=Date.now()-reactStartTime;let c=document.getElementById("gameContent");if(reactStartTime){reward(10);c.innerHTML='<h2>⚡ '+ms+' ms</h2><p>দারুণ চেষ্টা! ১০ ভার্চুয়াল পয়েন্ট যোগ হয়েছে।</p>';reactStartTime=0}}
+function closeGame(){document.getElementById("modal").classList.remove("show");if(reactTimer)clearTimeout(reactTimer)}
+render();
+</script>
+</body></html>
