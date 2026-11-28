@@ -31,7 +31,16 @@ nav button{background:none;border:0;color:#9db8d8;font-size:11px;padding:6px 2px
   <h2>জনপ্রিয় গেম</h2><div class="grid"><div class="tile">🧠<b>Quick Quiz</b><small class="muted">জ্ঞান যাচাই করো</small></div><div class="tile">⚡<b>Reaction Test</b><small class="muted">প্রতিক্রিয়া পরীক্ষা</small></div><div class="tile">🔢<b>Number Guess</b><small class="muted">সংখ্যা অনুমান</small></div></div>
 </section>
 <section class="page" id="profile">
-  <h2>👤 প্লেয়ার প্রোফাইল</h2><div class="card"><label for="nickname">তোমার Nickname</label><input id="nickname" maxlength="20" placeholder="নাম লিখো"><div class="actions"><button class="btn" onclick="saveName()">Save Profile</button></div><div class="row"><span>মোট ভার্চুয়াল পয়েন্ট</span><b id="profilePoints">500</b></div><div class="row"><span>অ্যাকাউন্ট টাইপ</span><span class="tag">Free Player</span></div></div>
+  <h2>👤 প্লেয়ার প্রোফাইল</h2>
+  <div class="card">
+    <label for="fullName">১. নাম</label><input id="fullName" maxlength="40" autocomplete="name" placeholder="তোমার নাম">
+    <label for="email">২. ইমেইল</label><input id="email" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com">
+    <label for="profilePassword">৩. পাসওয়ার্ড</label><input id="profilePassword" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড (ডেমো ফিল্ড)">
+    <label for="mobile">৪. মোবাইল নাম্বার</label><input id="mobile" type="tel" maxlength="20" autocomplete="tel" placeholder="মোবাইল নাম্বার">
+    <div class="actions"><button class="btn" onclick="saveProfile()">Save Profile</button><button class="btn secondary" onclick="clearProfile()">Clear</button></div>
+    <div class="notice">এই সংস্করণে প্রোফাইলের নাম, ইমেইল ও মোবাইল নম্বর শুধু এই ডিভাইসে ডেমো হিসেবে রাখা হয়। পাসওয়ার্ড কোথাও সংরক্ষণ বা পাঠানো হয় না। প্রকৃত আলাদা অ্যাকাউন্ট ও লগইন চালু করতে নিরাপদ সার্ভার-ভিত্তিক Authentication যুক্ত করতে হবে।</div>
+    <div class="row"><span>মোট ভার্চুয়াল পয়েন্ট</span><b id="profilePoints">500</b></div><div class="row"><span>অ্যাকাউন্ট টাইপ</span><span class="tag">Free Demo Profile</span></div>
+  </div>
 </section>
 <section class="page" id="games">
   <h2>🎮 ফ্রি গেমস</h2>
@@ -60,15 +69,25 @@ nav button{background:none;border:0;color:#9db8d8;font-size:11px;padding:6px 2px
 </nav>
 <script>
 const KEY='456anu_virtual_wallet_v1';
-let data={points:500,name:'Player',history:[],bonusDate:''};
+let data={points:500,name:'Player',email:'',mobile:'',history:[],bonusDate:''};
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)data={...data,...saved}}catch(e){}
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function render(){['homePoints','walletPoints','profilePoints'].forEach(id=>document.getElementById(id).textContent=data.points);document.getElementById('helloName').textContent=data.name;document.getElementById('nickname').value=data.name==='Player'?'':data.name;const h=document.getElementById('history');h.innerHTML=data.history.length?data.history.slice().reverse().map(x=>`<div class="row"><span>${escapeHtml(x.label)}<br><small class="muted">${escapeHtml(x.date)}</small></span><b class="tag">${x.amount>0?'+':''}${x.amount} pts</b></div>`).join(''):'<div class="muted">এখনো কোনো লেনদেন নেই।</div>'}
+function render(){['homePoints','walletPoints','profilePoints'].forEach(id=>document.getElementById(id).textContent=data.points);document.getElementById('helloName').textContent=data.name;document.getElementById('fullName').value=data.name==='Player'?'':data.name;document.getElementById('email').value=data.email||'';document.getElementById('mobile').value=data.mobile||'';const h=document.getElementById('history');h.innerHTML=data.history.length?data.history.slice().reverse().map(x=>`<div class="row"><span>${escapeHtml(x.label)}<br><small class="muted">${escapeHtml(x.date)}</small></span><b class="tag">${x.amount>0?'+':''}${x.amount} pts</b></div>`).join(''):'<div class="muted">এখনো কোনো লেনদেন নেই।</div>'}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function addHistory(label,amount){data.history.push({label,amount,date:new Date().toLocaleString()});data.history=data.history.slice(-30)}
 function addPoints(n,label){data.points+=n;addHistory(label,n);persist()}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
-function saveName(){const v=document.getElementById('nickname').value.trim().slice(0,20);data.name=v||'Player';persist();alert('প্রোফাইল সেভ হয়েছে!')}
+function saveProfile(){
+ const name=document.getElementById('fullName').value.trim().slice(0,40);
+ const email=document.getElementById('email').value.trim().slice(0,120);
+ const mobile=document.getElementById('mobile').value.trim().slice(0,20);
+ const password=document.getElementById('profilePassword').value;
+ if(email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){alert('সঠিক ইমেইল লিখো।');return}
+ data.name=name||'Player';data.email=email;data.mobile=mobile;
+ document.getElementById('profilePassword').value='';
+ persist();alert('ডেমো প্রোফাইল সেভ হয়েছে। পাসওয়ার্ড সংরক্ষণ করা হয়নি।');
+}
+function clearProfile(){data.name='Player';data.email='';data.mobile='';document.getElementById('profilePassword').value='';persist();}
 function addCoins(){addPoints(50,'ফ্রি ভার্চুয়াল কয়েন');alert('৫০টি ভার্চুয়াল পয়েন্ট যোগ হয়েছে!')}
 function dailyBonus(){const today=new Date().toDateString();if(data.bonusDate===today){alert('আজকের বোনাস ইতিমধ্যে নেওয়া হয়েছে।');return}data.bonusDate=today;addPoints(25,'Daily Bonus');alert('২৫টি ফ্রি পয়েন্ট পেয়েছো!')}
 function demoAction(label){alert(label+' শুধু ডেমো। এখানে বাস্তব টাকা জমা বা উত্তোলন করা যায় না।');}
