@@ -1,64 +1,55 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07152e">
-<title>456ANU — Blue Neon Arcade</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152e"><title>456ANU — Blue Neon Arcade</title>
 <style>
-:root{--bg:#061126;--panel:#0b1d3b;--panel2:#10264a;--blue:#28a8ff;--cyan:#57e6ff;--text:#edf6ff;--muted:#9bb2d2;--line:#1d3d68}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123a70 0,transparent 34%),linear-gradient(160deg,#050d1d,#071832 55%,#081126);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#061329eF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:white}.logo span{color:var(--cyan);text-shadow:0 0 16px #28a8ff}
-.pill,.btn{border:1px solid #2873b8;background:#0c2a50;color:#eaf7ff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(100deg,#0879dc,#16b8e8);border:0;box-shadow:0 6px 22px #0879dc55}
-main{max-width:1100px;margin:auto;padding:26px 18px 80px}.hero{padding:34px 26px;border:1px solid #1d5b91;border-radius:24px;background:linear-gradient(120deg,#0c2b53,#0b1d3a 65%,#123a66);box-shadow:0 15px 50px #0005;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-60px;top:-95px;background:#28a8ff22;filter:blur(3px)}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:10px 0}.hero p{max-width:600px;color:#bdd0e9;line-height:1.7;margin-bottom:22px}
+:root{--bg:#061126;--panel:#0b1d3b;--blue:#28a8ff;--cyan:#57e6ff;--text:#edf6ff;--muted:#9bb2d2;--line:#1d3d68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123a70 0,transparent 34%),linear-gradient(160deg,#050d1d,#071832 55%,#081126);color:var(--text);font-family:system-ui,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#061329ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--cyan);text-shadow:0 0 16px #28a8ff}
+.btn{border:1px solid #2873b8;background:#0c2a50;color:#eaf7ff;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(100deg,#0879dc,#16b8e8);border:0}.ghost{background:transparent}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}main{max-width:1100px;margin:auto;padding:26px 18px 80px}
+.hero{padding:34px 26px;border:1px solid #1d5b91;border-radius:24px;background:linear-gradient(120deg,#0c2b53,#0b1d3a 65%,#123a66);box-shadow:0 15px 50px #0005}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:10px 0}.hero p{max-width:600px;color:#bdd0e9;line-height:1.7}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}.stat,.card,.profile{background:linear-gradient(145deg,#0d2344,#091a34);border:1px solid var(--line);border-radius:18px;padding:17px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.game-icon{font-size:32px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#123b68;margin-bottom:12px}.card h3{margin:0 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.5;min-height:42px}.card .btn{width:100%;margin-top:8px}
-.profile{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.profile input{background:#07162d;border:1px solid var(--line);color:white;padding:11px;border-radius:10px;max-width:190px}
-footer{text-align:center;color:#829bbd;padding:25px 10px;font-size:12px}
-.modal{position:fixed;inset:0;background:#020916d9;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.dialog{width:min(480px,100%);background:#0b1e3b;border:1px solid #2873b8;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0009}.dialog h2{margin-top:0}.close{float:right;background:transparent;border:0;color:white;font-size:23px;cursor:pointer}.gamebox{background:#07152b;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;margin:15px 0}.big{font-size:40px;font-weight:900;color:var(--cyan);margin:8px}.notice{font-size:12px;color:#9bb2d2;line-height:1.5}
-@media(max-width:720px){.games{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:25px 20px}}
-@media(max-width:440px){.games{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.logo{font-size:19px}}
-</style>
-</head>
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.head h2{margin:0;font-size:23px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.game-icon{font-size:32px;width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:#123b68;margin-bottom:12px}.card h3{margin:0 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.5;min-height:42px}.card .btn{width:100%;margin-top:8px}
+.profile{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{font-size:12px;color:#9bb2d2;line-height:1.5}footer{text-align:center;color:#829bbd;padding:25px 10px;font-size:12px}
+.modal{position:fixed;inset:0;background:#020916df;display:none;place-items:center;padding:18px;z-index:10}.modal.show{display:grid}.dialog{width:min(440px,100%);background:#0b1e3b;border:1px solid #2873b8;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0009}.dialog h2{margin:0 0 8px}.close{float:right;background:transparent;border:0;color:white;font-size:24px;cursor:pointer}.field{display:block;width:100%;margin:12px 0;padding:13px;background:#07162d;border:1px solid var(--line);border-radius:10px;color:white}.switch{color:var(--cyan);background:none;border:0;cursor:pointer;padding:10px}.gamebox{background:#07152b;border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;margin:15px 0}
+@media(max-width:720px){.games{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:25px 20px}}@media(max-width:440px){.games{grid-template-columns:1fr}.logo{font-size:19px}.actions .btn{padding:8px 10px;font-size:13px}}
+</style></head>
 <body>
-<header><nav><div class="logo">456<span>ANU</span></div><div class="pill">🪙 <span id="coins">500</span> Virtual Coins</div></nav></header>
+<header><nav><div class="logo">456<span>ANU</span></div><div class="actions"><span class="muted" id="navUser">Guest</span><button class="btn ghost" onclick="openAuth('login')">Login</button><button class="btn primary" onclick="openAuth('signup')">Sign up</button></div></nav></header>
 <main>
 <section class="hero"><div class="eyebrow">WELCOME TO THE ARCADE</div><h1>PLAY SMART.<br><span style="color:#57e6ff">HAVE FUN.</span></h1><p>456ANU হলো ফ্রি অনলাইন আর্কেড। মজার গেম খেলো, পয়েন্ট সংগ্রহ করো এবং নিজের স্কোর বন্ধুদের সঙ্গে তুলনা করো।</p><button class="btn primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games ↓</button></section>
 <section class="stats"><div class="stat"><small>তোমার পয়েন্ট</small><strong id="points">500</strong></div><div class="stat"><small>খেলা হয়েছে</small><strong id="played">0</strong></div><div class="stat"><small>তোমার র‍্যাঙ্ক</small><strong>#—</strong></div></section>
-<section class="section-head"><h2>🎮 জনপ্রিয় গেম</h2><span class="muted">Free to play</span></section>
+<section class="head"><h2>🎮 জনপ্রিয় গেম</h2><span class="muted">Free to play</span></section>
 <section class="games" id="games">
 <article class="card"><div class="game-icon">🧠</div><h3>Quick Quiz</h3><p>ছোট ছোট প্রশ্নের উত্তর দিয়ে জ্ঞান যাচাই করো।</p><button class="btn" onclick="openGame('quiz')">Play Quiz</button></article>
 <article class="card"><div class="game-icon">⚡</div><h3>Reaction Test</h3><p>সবুজ সংকেত এলে যত দ্রুত পারো ট্যাপ করো।</p><button class="btn" onclick="openGame('reaction')">Play Now</button></article>
 <article class="card"><div class="game-icon">🔢</div><h3>Number Guess</h3><p>১ থেকে ১০-এর মধ্যে গোপন সংখ্যাটি অনুমান করো।</p><button class="btn" onclick="openGame('guess')">Play Now</button></article>
 </section>
-<section class="section-head"><h2>👤 Player Profile</h2></section>
-<section class="profile"><div><strong id="nickname">Guest Player</strong><div class="muted">Local demo profile</div></div><div><input id="nameInput" maxlength="18" placeholder="তোমার নাম"><button class="btn" onclick="saveName()">Save</button></div></section>
-<p class="notice" style="margin-top:16px">এটি একটি ফ্রি ডেমো আর্কেড। পয়েন্ট শুধু এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। কোনো টাকা জমা, বাজি, ক্যাশআউট বা বাস্তব পুরস্কার নেই।</p>
-</main>
-<footer>© 2026 456ANU • Free Virtual Arcade</footer>
-<div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeGame()">×</button><div id="gameContent"></div></div></div>
+<section class="head"><h2>👤 Player Profile</h2></section><section class="profile"><div><strong id="nickname">Guest Player</strong><div class="muted">এই ডিভাইসের ডেমো প্রোফাইল</div></div><button class="btn" onclick="openAuth('signup')">Set nickname</button></section>
+<p class="notice" style="margin-top:16px">এটি ফ্রি ডেমো আর্কেড। প্রোফাইল ও পয়েন্ট শুধু এই ডিভাইসের ব্রাউজারে সংরক্ষিত হয়। কোনো টাকা জমা, বাজি, ক্যাশআউট বা বাস্তব পুরস্কার নেই। এই ডেমোতে পাসওয়ার্ড চাওয়া বা সংরক্ষণ করা হয় না।</p>
+</main><footer>© 2026 456ANU • Free Virtual Arcade</footer>
+<div class="modal" id="authModal"><div class="dialog"><button class="close" onclick="closeModal('authModal')">×</button><div id="authContent"></div></div></div>
+<div class="modal" id="gameModal"><div class="dialog"><button class="close" onclick="closeModal('gameModal')">×</button><div id="gameContent"></div></div></div>
 <script>
-let data={coins:500,played:0,name:"Guest Player"};
-try{data={...data,...JSON.parse(localStorage.getItem("456anu_profile")||"{}")}}catch(e){}
+let data={coins:500,played:0,name:"Guest Player"};try{data={...data,...JSON.parse(localStorage.getItem("456anu_profile")||"{}")}}catch(e){}
 function save(){localStorage.setItem("456anu_profile",JSON.stringify(data));render()}
-function render(){document.getElementById("coins").textContent=data.coins;document.getElementById("points").textContent=data.coins;document.getElementById("played").textContent=data.played;document.getElementById("nickname").textContent=data.name}
-function saveName(){let n=document.getElementById("nameInput").value.trim();if(n){data.name=n;save()}}
+function render(){document.getElementById("points").textContent=data.coins;document.getElementById("played").textContent=data.played;document.getElementById("nickname").textContent=data.name;document.getElementById("navUser").textContent=data.name==="Guest Player"?"Guest":data.name}
+function openAuth(mode){let c=document.getElementById("authContent");document.getElementById("authModal").classList.add("show");c.innerHTML=mode==="login"?`<h2>Welcome back 👋</h2><p class="muted">ডেমো প্রোফাইল খুলতে তোমার nickname লিখো।</p><input class="field" id="authName" maxlength="18" placeholder="তোমার nickname"><button class="btn primary" style="width:100%" onclick="demoLogin()">Continue</button><button class="switch" onclick="openAuth('signup')">নতুন? Create profile</button>`:`<h2>Create profile ✨</h2><p class="muted">শুধু একটি nickname ব্যবহার করো। ব্যক্তিগত তথ্য বা পাসওয়ার্ড দিও না।</p><input class="field" id="authName" maxlength="18" placeholder="তোমার nickname"><button class="btn primary" style="width:100%" onclick="demoLogin()">Create demo profile</button><button class="switch" onclick="openAuth('login')">আগে থেকেই প্রোফাইল আছে? Login</button>`}
+function demoLogin(){let n=document.getElementById("authName").value.trim();if(!n){alert("একটি nickname লিখো");return}data.name=n;save();closeModal("authModal")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
 function reward(n){data.coins+=n;data.played++;save()}
-function openGame(type){let c=document.getElementById("gameContent");document.getElementById("modal").classList.add("show");
-if(type==="quiz"){c.innerHTML='<h2>🧠 Quick Quiz</h2><div class="gamebox"><p>বাংলাদেশের জাতীয় ফুল কোনটি?</p><button class="btn" onclick="quiz(false)">গোলাপ</button> <button class="btn" onclick="quiz(true)">শাপলা</button></div><p class="notice">সঠিক উত্তর দিলে ২০ ভার্চুয়াল পয়েন্ট পাবে।</p>'}
-if(type==="guess"){let secret=Math.floor(Math.random()*10)+1;c.innerHTML='<h2>🔢 Number Guess</h2><div class="gamebox"><p>১ থেকে ১০-এর মধ্যে একটি সংখ্যা বেছে নাও</p><input id="guessVal" type="number" min="1" max="10" style="padding:10px;width:90px"><button class="btn primary" onclick="guess('+secret+')">Check</button><p id="guessMsg"></p></div>'; }
-if(type==="reaction"){c.innerHTML='<h2>⚡ Reaction Test</h2><div class="gamebox"><p id="reactText">Start চাপো, তারপর সবুজ হলে ট্যাপ করো</p><button class="btn primary" id="reactBtn" onclick="reactionStart()">Start</button></div><p class="notice">এটি শুধু প্রতিক্রিয়ার সময় মাপার মজার গেম।</p>'}
-}
-function quiz(ok){let c=document.getElementById("gameContent");if(ok){reward(20);c.innerHTML='<h2>সঠিক উত্তর! 🎉</h2><p>২০ ভার্চুয়াল পয়েন্ট যোগ হয়েছে।</p>'}else c.innerHTML='<h2>আবার চেষ্টা করো!</h2><p>সঠিক উত্তর: শাপলা।</p>'}
-function guess(secret){let v=Number(document.getElementById("guessVal").value),m=document.getElementById("guessMsg");if(v===secret){reward(15);m.textContent="ঠিক ধরেছ! +১৫ পয়েন্ট"}else m.textContent="মেলেনি। সঠিক সংখ্যা ছিল "+secret}
-let reactTimer=null,reactStartTime=0;
-function reactionStart(){let b=document.getElementById("reactBtn"),t=document.getElementById("reactText");b.disabled=true;t.textContent="অপেক্ষা করো...";let delay=1200+Math.random()*2500;reactTimer=setTimeout(()=>{t.textContent="এখন ট্যাপ করো!";b.textContent="TAP!";b.style.background="#087b43";b.disabled=false;reactStartTime=Date.now();b.onclick=reactionTap},delay)}
-function reactionTap(){let ms=Date.now()-reactStartTime;let c=document.getElementById("gameContent");if(reactStartTime){reward(10);c.innerHTML='<h2>⚡ '+ms+' ms</h2><p>দারুণ চেষ্টা! ১০ ভার্চুয়াল পয়েন্ট যোগ হয়েছে।</p>';reactStartTime=0}}
-function closeGame(){document.getElementById("modal").classList.remove("show");if(reactTimer)clearTimeout(reactTimer)}
+function openGame(type){let c=document.getElementById("gameContent");document.getElementById("gameModal").classList.add("show");
+if(type==="quiz")c.innerHTML='<h2>🧠 Quick Quiz</h2><div class="gamebox"><p>বাংলাদেশের জাতীয় ফুল কোনটি?</p><button class="btn" onclick="quiz(false)">গোলাপ</button> <button class="btn" onclick="quiz(true)">শাপলা</button></div>';
+if(type==="guess"){let s=Math.floor(Math.random()*10)+1;c.innerHTML='<h2>🔢 Number Guess</h2><div class="gamebox"><p>১ থেকে ১০-এর মধ্যে একটি সংখ্যা বেছে নাও</p><input id="guessVal" type="number" min="1" max="10" class="field"><button class="btn primary" onclick="guess('+s+')">Check</button><p id="guessMsg"></p></div>'}
+if(type==="reaction")c.innerHTML='<h2>⚡ Reaction Test</h2><div class="gamebox"><p id="reactText">Start চাপো, তারপর সবুজ হলে ট্যাপ করো</p><button class="btn primary" id="reactBtn" onclick="reactionStart()">Start</button></div>'}
+function quiz(ok){if(ok){reward(20);document.getElementById("gameContent").innerHTML="<h2>সঠিক উত্তর! 🎉</h2><p>২০ ভার্চুয়াল পয়েন্ট যোগ হয়েছে।</p>"}else document.getElementById("gameContent").innerHTML="<h2>আবার চেষ্টা করো!</h2><p>সঠিক উত্তর: শাপলা।</p>"}
+function guess(s){let v=Number(document.getElementById("guessVal").value),m=document.getElementById("guessMsg");if(v===s){reward(15);m.textContent="ঠিক ধরেছ! +১৫ পয়েন্ট"}else m.textContent="মেলেনি, আবার চেষ্টা করো।"}
+let reactionTimer, reactionAt=0;
+function reactionStart(){let b=document.getElementById("reactBtn"),t=document.getElementById("reactText");b.disabled=true;t.textContent="অপেক্ষা করো...";reactionTimer=setTimeout(()=>{t.textContent="এখন ট্যাপ করো!";b.textContent="TAP!";b.style.background="#087b43";b.disabled=false;b.onclick=reactionTap;reactionAt=Date.now()},1300+Math.random()*2200)}
+function reactionTap(){if(!reactionAt)return;let ms=Date.now()-reactionAt;reactionAt=0;reward(10);document.getElementById("gameContent").innerHTML='<h2>⚡ '+ms+' ms</h2><p>১০ ভার্চুয়াল পয়েন্ট যোগ হয়েছে।</p>'}
 render();
-</script>
-</body></html>
+</script></body></html>
